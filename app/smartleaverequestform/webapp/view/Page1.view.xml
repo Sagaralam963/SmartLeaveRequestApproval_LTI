@@ -1,0 +1,44 @@
+<mvc:View controllerName="ns.smartleaverequestform.controller.Page1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout.form">
+    <Page id="page" title="{i18n>title}">
+    <content>
+        
+<VBox class="sapUiContentPadding" width="600px" justifyContent="Center" >
+    <Title text="Smart Leave Request" level="H2"/>
+
+    <layout:SimpleForm editable="true" layout="ResponsiveGridLayout" class="sapUiLargeMarginTop">
+      <Label text="Employee"/>
+      <Input value="{form>/Employee}" placeholder="Full name"/>
+      <Label text="Start Date"/>
+      <DatePicker value="{form>/StartDate}" displayFormat="long"/>
+      <Label text="End Date"/>
+      <DatePicker value="{form>/EndDate}" displayFormat="long"/>
+      <Label text="Reason"/>
+      <TextArea value="{form>/Reason}" rows="4" placeholder="Why do you need leave?"/>
+    </layout:SimpleForm>
+
+    <HBox class="sapUiSmallMarginTop" justifyContent="SpaceBetween">
+      <Button text="Analyze with AI" type="Emphasized" press=".onAnalyze"/>
+      <Button text="Submit Request" type="Accept" press=".onSubmit"/>
+    </HBox>
+
+    <MessageStrip id="msg" visible="false" type="Warning" showIcon="true" class="sapUiSmallMarginTop"/>
+
+    <Panel headerText="AI Insights" expandable="true" expanded="true" class="sapUiSmallMarginTop">
+      <HBox width="100%">
+        <Title text="Suggestion : "></Title>
+        <Text text="{insights>/suggestion}" wrapping="true"/>
+      </HBox>
+      <HBox width="100%">
+        <Title text="Risk : " ></Title>
+        <ObjectStatus text="{insights>/risk}" state="{= ${insights>/risk} === 'High' ? 'Error' : ${insights>/risk} === 'Medium' ? 'Warning' : 'Success' }"/>
+      </HBox>
+      
+    </Panel>
+  </VBox>
+
+    </content>
+    </Page>
+</mvc:View>

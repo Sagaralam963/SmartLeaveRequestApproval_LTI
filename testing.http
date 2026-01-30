@@ -1,0 +1,28 @@
+GET http://localhost:4004/odata/v4/catalog/Employee HTTP/1.1
+
+
+###
+POST http://localhost:4004/odata/v4/catalog/Employee HTTP/1.1
+Content-Type: application/json
+
+
+{
+    "FirstName": "John",
+    "LastName": "Doe",
+    "Designation": "Consultant",
+    "Level": "P2",
+    "Mobile": "1234567890"
+  }
+
+
+###
+POST http://localhost:4004/odata/v4/catalog/AnalyzeLeaveRequest HTTP/1.1
+Content-Type: application/json
+
+{
+    "Employee": "John",
+    "StartDate": "12-01-2026",
+    "EndDate": "15-01-2026",
+    "Reason": "There is medical emergency that I have to take sick leave."
+}
+
